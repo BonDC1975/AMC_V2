@@ -137,7 +137,7 @@ def DateSetRange():
 
         driver.implicitly_wait(20)
         #btnOK
-        time.sleep(2)
+        time.sleep(0.5)
         driver.find_element(By.XPATH, "//div[@class='timelineWrapper']//button[@type='button']").click()
     except Exception as I:
         sg.popup_error(I, title="DateSetRange Error")
@@ -181,6 +181,8 @@ def SetResult():
                     try:
                         # Get LinkHref
                         LinkHref_elements = driver.find_elements(By.CSS_SELECTOR, ".titleLink[href]")
+                        action = ActionChains(driver)
+                        action.context_click(element).perform()  # Right-click on the element
                         if index < len(LinkHref_elements):
                             LinkHref = LinkHref_elements[index].get_attribute("href")
                             print(f"Link: {LinkHref}")
@@ -242,7 +244,7 @@ def SetResult():
                 Btn_Next = WebDriverWait(driver, 10).until(
                     EC.element_to_be_clickable((By.CSS_SELECTOR, "[aria-label='Next page']"))
                 )
-                time.sleep(2.5)
+                time.sleep(0.5)
                 if Btn_Next.is_enabled():
                     driver.execute_script("arguments[0].click();", Btn_Next)
                     time.sleep(12)
